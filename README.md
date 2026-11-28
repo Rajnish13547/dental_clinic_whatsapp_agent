@@ -9,13 +9,15 @@ WhatsApp Business API is not used.
 - **Agent:** LangGraph with `langchain-anthropic`, Claude Haiku 5.5
 
 Built with spec-driven development: start with [specs/](specs/) and the
-[constitution](.specify/memory/constitution.md).
+[constitution](.specify/memory/constitution.md). The website's look is described in
+[DESIGN.md](DESIGN.md).
 
 ## What it does
 
 | Feature | Behaviour |
 |---|---|
-| Website to chat | The floating WhatsApp icon opens a WhatsApp-style chat |
+| Website to chat | The floating WhatsApp icon, or "Book an appointment", opens a WhatsApp-style chat over the website |
+| First message | "Hello, I would like to make an appointment." waits unsent; one tap sends it |
 | Business questions | Answered only from the clinic data; "not sure" with the clinic number otherwise |
 | Treatment prices | Never quoted, because the clinic publishes none; a consultation is offered |
 | Campaigns | Three campaigns plus "Random campaign", each with "I'm Interested" and "Not Interested" |
@@ -150,6 +152,8 @@ Submit the frontend address.
 - **Campaigns:** the clinic does not publish them. Their dates, prices and terms were written for
   this assignment. The app shows no notice saying so and uses the clinic's real name and phone
   number, so confirm them with the clinic before sharing the link widely.
+- **Pictures:** the logo and the photographs of the doctor and reception come from the clinic's
+  own website. Ask the clinic's permission before real-world use.
 - **Privacy:** conversations and booking details are held in memory only, but they are sent to
   Anthropic to produce replies. The app does not warn visitors about this.
 - **Cost:** the backend is public and uses your API key. Set a spend limit in the Anthropic

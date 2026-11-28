@@ -19,6 +19,10 @@ coverage/
 *.tsbuildinfo
 .vercel/
 
+# Assignment and knowledge base documents stay out of the repository
+Shrishti_Dental_WhatsApp_Agent_Assignment.pdf
+Srishti_Dental_Knowledge_Base.pdf
+
 # Local tooling and editors
 .claude/settings.local.json
 .vscode/
