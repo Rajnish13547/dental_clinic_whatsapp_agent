@@ -61,7 +61,8 @@ summarised ──patient changes a detail──> collecting or summarised
 | `campaign` | campaign id, campaign message id and two buttons, for campaign messages |
 | `created_at` | ISO 8601 time |
 
-The browser also keeps a tick status for patient messages and marks its own "A new chat has
+The unsent draft is held in the browser's memory only; a new chat starts it with the opening
+message. The browser also keeps a tick status for patient messages and marks its own "A new chat has
 started" line; neither is sent to the service.
 
 ## Campaign data

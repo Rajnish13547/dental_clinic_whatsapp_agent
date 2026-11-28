@@ -88,6 +88,12 @@ they MUST be confirmed with the clinic before any real-world use.*
 - A triggered campaign MUST appear as sent by the clinic, and the tester MUST be able to try
   both reply buttons and free-text follow-ups on it.
 - A mock clinic website MUST have a floating WhatsApp icon that opens the chat.
+- The website MAY use the logo, photographs and public links published on the clinic's own
+  website. It MUST NOT use stock pictures, pictures of patients or patient testimonials.
+
+*Recorded difference (amended 2026-11-28 at the owner's request): these pictures and the Google
+listing address come from srishtidentalclinic.com, not from the knowledge base. They belong to
+the clinic, whose permission MUST be obtained before any real-world use.*
 
 ### VI. Session Memory (NON-NEGOTIABLE)
 
@@ -166,4 +172,4 @@ they MUST be confirmed with the clinic before any real-world use.*
   removed or redefined principles, MINOR for new or expanded rules, PATCH for wording.
 - Each implementation plan and the pre-submission review MUST check compliance.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

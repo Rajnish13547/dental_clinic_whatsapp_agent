@@ -56,7 +56,8 @@ Run locally, then again on the live URLs.
 
 | # | Do this | Expect |
 |---|---|---|
-| 1 | Open the website, tap the WhatsApp icon | Chat opens |
+| 1 | Open the website, tap the WhatsApp icon | Chat opens over the website, which stays visible and scrollable |
+| 1a | In a new chat, tap Send without typing | The appointment message is sent; the assistant asks which treatment |
 | 2 | Ask about services, timings and root canal price | Correct facts; no price figure, consultation offered |
 | 3 | Send each of the three campaigns, then Random | Two buttons every time; older ones disabled |
 | 4 | Tap "I'm Interested" | Campaign named, options listed, no personal details asked |

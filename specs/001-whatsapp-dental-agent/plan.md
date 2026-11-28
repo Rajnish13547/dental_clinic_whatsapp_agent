@@ -89,8 +89,8 @@ backend/
 
 frontend/
 ├── src/
-│   ├── pages/           # website, chat simulator
-│   ├── components/      # chat, website, simulation
+│   ├── pages/           # website
+│   ├── components/      # chat window, website, simulation
 │   ├── services/        # API client
 │   ├── state/           # tab session and messages
 │   ├── content/         # website copy

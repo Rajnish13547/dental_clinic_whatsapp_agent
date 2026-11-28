@@ -172,6 +172,40 @@ Done after T045 and before T046.
 - [X] T093 Remove service prices; allow only campaign figures in `backend/app/agent/tools.py`
 - [X] T094 Remove the on-screen notices from `frontend/src/pages/ChatPage.tsx` and the website
 
+## Change request: floating chat and website restyle
+
+Requested after the first build; done before deployment.
+
+- [X] T095 Update `specs/ui-spec.md` and the requirements, and write `DESIGN.md`
+- [X] T096 Write chat window tests in `frontend/tests/chat.test.tsx`
+- [X] T097 Float the chat over the website in `frontend/src/components/chat/ChatWindow.tsx`
+- [X] T098 Restyle the website in `frontend/src/pages/WebsitePage.tsx` and `frontend/src/styles/website.css`
+- [X] T099 Check desktop, tablet, phone and keyboard use in a browser, then update `README.md`
+
+## Change request: opening message and website details
+
+- [X] T100 Add the opening message and website elements to `specs/ui-spec.md`, `specs/agent-spec.md` and `DESIGN.md`
+- [X] T101 Write opening message tests in `backend/tests/test_opening.py` and `frontend/tests/opening.test.tsx`
+- [X] T102 Recognise the opening message in `backend/app/agent/nodes/understand.py`
+- [X] T103 Offer the opening message in `frontend/src/components/chat/InputBar.tsx` and `frontend/src/state/useChat.ts`
+- [X] T104 Add icons, buttons and a footer in `frontend/src/pages/WebsitePage.tsx`
+- [X] T105 Check every screen size in a browser
+
+## Change request: doctor profile
+
+- [X] T106 Add the doctor section to `specs/001-whatsapp-dental-agent/spec.md`, `specs/product-spec.md`, `specs/ui-spec.md` and `DESIGN.md`
+- [X] T107 Write doctor section tests in `frontend/tests/website.test.tsx`
+- [X] T108 Show the doctor in `frontend/src/pages/WebsitePage.tsx` from `frontend/src/content/clinic.ts`
+- [X] T109 Check the section on every screen size in a browser
+
+## Change request: pictures and links from the clinic website
+
+- [X] T110 Amend the constitution (v2.1.0) and update `specs/001-whatsapp-dental-agent/spec.md`, `specs/product-spec.md`, `specs/ui-spec.md` and `DESIGN.md`
+- [X] T111 Write picture and link tests in `frontend/tests/website.test.tsx`
+- [X] T112 Add the clinic's pictures to `frontend/src/assets/clinic/` and show them in `frontend/src/pages/WebsitePage.tsx`, `frontend/src/components/chat/ChatHeader.tsx` and `frontend/index.html`
+- [ ] T113 Check every screen size in a browser (stopped early: the two shortest phone-sized and
+  keyboard-only checks were not repeated after the pictures were added)
+
 ## Dependencies & Execution Order
 
 - Setup → Foundational → US1 → US4 → US2 → US3 → US5 → Polish.

@@ -83,6 +83,10 @@ campaigns are left out, so the newest campaign is the only one discussed. With n
 lists the current campaign names. When `booking` also needs to answer a question, the answer comes
 first and the booking prompt follows it in the same message.
 
+**Opening message.** The chat offers "Hello, I would like to make an appointment." When that
+exact text is the first message of a session with no campaign, it is recognised without a model
+call and gets `welcome_booking`. An edited message is classified by the model as usual.
+
 **Choosing an option.** The patient's choice is matched to the active campaign's options (by name
 or list number), then to clinic services. With no match the assistant asks which one they want.
 
@@ -185,6 +189,7 @@ mode, where the details come from `lookup_campaign`.
 | ask_missing | Thank you. To finish noting your request, please also share {missing}. You may skip this and contact us directly on +91 73861 02171. |
 | ask_option | Sure. Which would you like to book?\n{options} |
 | ask_service | Sure. Which treatment or service would you like to book? |
+| welcome_booking | Hello! Thank you for contacting Srishti Dental Clinic. Which treatment or service would you like to book? If you are not sure, reply *consultation*. |
 | campaign_ended | Thank you for your interest. *{campaign}* has ended. Please contact the clinic on +91 73861 02171 about current offers. |
 | reason_thanks | Thank you for telling us. We are here whenever you need us. |
 | closed_time | Sorry, the clinic is closed then ({reason}). Please suggest another day and time. |
@@ -206,6 +211,10 @@ gives `fallback`. If `understand` fails, state is left unchanged and `fallback` 
 is not the active campaign's (any figure in business mode) gives `not_sure`.
 
 ## Conversation examples
+
+**Opening message**
+> Patient: Hello, I would like to make an appointment.
+> Clinic: (welcome_booking template)
 
 **Business question**
 > Patient: What are your Sunday timings?

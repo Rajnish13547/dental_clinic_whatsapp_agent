@@ -5,32 +5,59 @@
 | Route | Screen |
 |---|---|
 | `/` | Mock clinic website with floating WhatsApp icon |
-| `/chat` | WhatsApp chat in a phone frame, with the simulation panel |
+| `/chat` | The same website with the chat window open over it |
 
-The icon opens `/chat` in the same tab. Refreshing either route works.
+The icon opens `/chat` in the same tab without moving the page. Refreshing either route works.
 
 ## Mock website
 
-- Header: "Srishti Dental Clinic".
-- Hero: "Transforming Your Smile, Transforming Your Life."
-- Service categories, opening hours, address and phone numbers, taken from clinic data.
+- Sections: header, hero, doctor, services and visit.
+- Header: the clinic's logo mark and "Srishti Dental Clinic", with a call link at the right (icon only on
+  phones).
+- Hero: "Transforming Your Smile, Transforming Your Life." with one paragraph, a "Book an
+  appointment" button that opens the chat, a "Call" link, and the open days and area. A photograph
+  of the reception sits at the right (below the text under 960 px).
+- Doctor ("Meet your dentist", straight after the hero): the doctor's photograph, name, "BDS ·
+  Founder and lead dentist", background, philosophy, and a list of qualifications and training,
+  each with an icon. No years of experience (the clinic's sources disagree).
+- Services by category, each with an icon.
+- Visit: opening hours, address with a "Get directions" map link, and phone numbers (tap to
+  call), taken from clinic data.
+- Visit also links "Read patient reviews" to the clinic's Google listing, as does "Get
+  directions".
+- Footer: logo mark, clinic name, address, opening days, and Facebook, Instagram and YouTube
+  links.
+- Outside links open in a new tab.
+- Pictures come from the clinic's own website and are served with this site. They sit in
+  `frontend/src/assets/clinic/`.
 - Floating round WhatsApp button, bottom right, 56 px, green `#25D366`, labelled "Chat with us on
-  WhatsApp" for screen readers.
+  WhatsApp" for screen readers; hidden while the chat is open.
+- Look and fonts follow [DESIGN.md](../DESIGN.md). Fraunces and Source Sans 3 are served with
+  the site through the `@fontsource-variable` packages, so no font service is called.
 
-## Chat screen layout
+## Chat window layout
 
-- Desktop (768 px and wider): phone frame (about 390 × 780 px, shrinking to fit) with the
-  simulation panel beside it.
-- Mobile: chat fills the screen; a "Campaigns" bar above it opens the panel, which closes after
-  a campaign is chosen. Input text is 16 px so phones do not zoom.
+The website stays visible, scrollable and usable behind the chat. Nothing dims it.
+
+- Desktop (768 px and wider): the window floats over the page at the bottom right, 380 px wide
+  and up to 800 px tall. The campaign panel sits above the phone frame as a compact two-column
+  card.
+- Screens lower than 640 px: the panel is behind a "Campaigns" bar.
+- Mobile (under 768 px): the window covers the lower 68% of the screen, with the website above
+  it. The page gets extra space at the bottom so all of it can be scrolled into view. A
+  "Campaigns" bar opens the panel, which closes after a campaign is chosen. Input text is 16 px
+  so phones do not zoom.
+- The back arrow ("Close chat") or the Escape key closes the window and returns focus to the
+  button that opened it. The conversation is kept.
 
 ## Components
 
 | Component | Content and behaviour |
 |---|---|
+| `ChatWindow` | The floating window holding the panel and the phone |
 | `SimulationPanel` | Three campaign buttons and "Random campaign"; disabled while sending; shows "Loading campaigns…", or an error with "Try again" |
-| `PhoneFrame` | Frame around the chat on desktop |
-| `ChatHeader` | Back arrow to website, round avatar, clinic name, "Business account" or "typing…", decorative call and menu icons |
+| `PhoneFrame` | Frame around the chat; plain on mobile |
+| `ChatHeader` | Back arrow that closes the chat, round avatar with the logo mark, clinic name, "Business account" or "typing…", decorative call and menu icons |
 | `MessageList` | Wallpaper, date chip, the note "Ask Srishti Dental Clinic about services, timings or booking.", scrolls to the newest message |
 | `MessageBubble` | Incoming or outgoing, tail on the first of a group, time; ticks on outgoing |
 | `ReplyButtons` | Two full-width buttons under a campaign message |
@@ -58,7 +85,12 @@ Text shows `*bold*`, `_italic_` and line breaks. Content is never inserted as ra
 
 ## Behaviour
 
-- Enter sends. Empty messages cannot be sent. A counter appears after 900 characters and input
+- A new chat holds "Hello, I would like to make an appointment." in the message box with the
+  cursor at its end, unsent. The patient's changes are kept if the chat is closed and reopened.
+  If a campaign arrives while the text is unchanged, the box is cleared. A chat that already has
+  messages starts with an empty box.
+- The message box grows with the text, up to four lines, so the opening message is shown in full.
+- Enter sends and Shift+Enter starts a new line. Empty messages cannot be sent. A counter appears after 900 characters and input
   stops at 1,000.
 - The patient's bubble appears at once; the typing indicator shows until the reply arrives.
 - Tapping a reply button adds the button label as the patient's bubble.

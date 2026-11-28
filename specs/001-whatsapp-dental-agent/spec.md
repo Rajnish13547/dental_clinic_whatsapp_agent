@@ -31,15 +31,17 @@ compare each answer with the clinic data.
 **Acceptance Scenarios**:
 
 1. **Given** the clinic website is open, **When** the visitor taps the WhatsApp icon, **Then** the
-   clinic chat opens and accepts a message.
-2. **Given** the chat is open, **When** the visitor asks "When are you open?", **Then** the reply
+   clinic chat opens over the website, accepts a message, and the website stays visible.
+2. **Given** a new chat, **When** it opens, **Then** the message box already holds "Hello, I would
+   like to make an appointment.", unsent, and one tap sends it.
+3. **Given** the chat is open, **When** the visitor asks "When are you open?", **Then** the reply
    says closed Monday, 9 AM to 8 PM Tuesday to Saturday, and 11 AM to 5 PM Sunday.
-3. **Given** the chat is open, **When** the visitor asks the price of a service, **Then** the
+4. **Given** the chat is open, **When** the visitor asks the price of a service, **Then** the
    reply gives no figure, says costs are explained after a consultation and gives the clinic
    number.
-4. **Given** the chat is open, **When** the visitor asks about insurance, parking or an email
+5. **Given** the chat is open, **When** the visitor asks about insurance, parking or an email
    address, **Then** the reply says it is not sure and gives the clinic number +91 73861 02171.
-5. **Given** an earlier question about root canals, **When** the visitor asks "How long does it
+6. **Given** an earlier question about root canals, **When** the visitor asks "How long does it
    take?" about the single-visit option, **Then** the reply uses the earlier topic and says about
    one hour, longer for complex cases.
 
@@ -167,6 +169,16 @@ The assistant remembers the conversation while the session lasts, then forgets i
 - **FR-003**: Patients MUST be able to send typed messages and tap reply buttons, and receive
   replies in the same chat.
 - **FR-004**: The website and chat MUST be usable on desktop and mobile screens.
+- **FR-032**: A new chat MUST hold "Hello, I would like to make an appointment." in the message
+  box, unsent. The patient may send it as it is, change it or clear it.
+- **FR-031**: The website MUST stay visible and usable while the chat is open, on desktop and
+  mobile.
+- **FR-033**: The website MUST introduce Dr. A. Manasa with role, qualification, training,
+  background and philosophy from clinic data. It MUST NOT state years of experience (the sources
+  disagree) or any detail the data does not hold.
+- **FR-034**: The website and chat MUST show the clinic's own logo, and the website MUST show
+  the clinic's photographs of the doctor and the reception and link to its Google listing and
+  social pages. It MUST NOT use stock pictures, pictures of patients or patient testimonials.
 
 **Answers**
 

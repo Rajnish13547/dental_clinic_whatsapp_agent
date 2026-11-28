@@ -34,8 +34,10 @@ attachments or voice notes, languages other than English, and storing conversati
 ## Journey 1: Website to WhatsApp enquiry (Requirement 1)
 
 1. The visitor opens the mock clinic website.
-2. They tap the floating WhatsApp icon and the chat opens.
-3. They ask about services, the doctor, timings, location, pricing or appointments.
+2. They tap the floating WhatsApp icon and the chat opens over the website, which stays visible.
+3. The message box already holds "Hello, I would like to make an appointment." One tap sends it
+   and the assistant asks which treatment to book. The visitor can instead write their own message
+   and ask about services, the doctor, timings, location, pricing or appointments.
 4. The assistant answers from clinic data, or says it is not sure and gives +91 73861 02171.
 5. Follow-up questions use the earlier conversation.
 
@@ -81,3 +83,7 @@ attachments or voice notes, languages other than English, and storing conversati
 | AC-16 | Failures show a polite fallback with the clinic number | FR-029 |
 | AC-17 | Over-long messages are refused with an explanation | FR-030 |
 | AC-18 | The app works on desktop and mobile, live, from the submitted link | FR-004, SC-007, SC-009 |
+| AC-19 | The website stays visible and scrollable while the chat is open, and closing the chat keeps the conversation | FR-031 |
+| AC-20 | A new chat offers the appointment message, unsent; it can be sent in one tap or changed | FR-032 |
+| AC-21 | The website shows the doctor's qualification and training from clinic data, with no years of experience | FR-033 |
+| AC-22 | The clinic's logo and its photographs of the doctor and reception are shown, with links to its Google listing and social pages | FR-034 |
