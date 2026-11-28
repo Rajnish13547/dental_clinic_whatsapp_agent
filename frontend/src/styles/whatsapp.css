@@ -12,6 +12,9 @@
   --accent: #00a884;
   --whatsapp: #25d366;
   --radius: 7.5px;
+  /* Height of the chat on phones; the website leaves this much room below its content.
+     The second value keeps the chat usable when the keyboard makes the screen short. */
+  --sheet-height: max(68dvh, min(340px, 100dvh));
   font-family: "Segoe UI", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   color: var(--text);
 }
@@ -34,21 +37,24 @@ input {
   outline-offset: 2px;
 }
 
-.chat-page {
-  min-height: 100dvh;
+/* The chat window floats over the website, which stays visible behind it. */
+
+.chat-window {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 16px;
-  background: #d1d7db;
+  flex-direction: column;
+  gap: 10px;
+  width: 380px;
+  height: min(800px, calc(100dvh - 40px));
 }
 
-/* Campaign panel, beside the phone */
+/* Campaign panel, above the phone */
 
 .campaign-panel {
   flex: none;
-  width: 260px;
 }
 
 .panel-toggle {
@@ -56,19 +62,24 @@ input {
 }
 
 .panel-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 6px 20px rgba(11, 20, 26, 0.12);
+  box-shadow: 0 6px 24px rgba(11, 20, 26, 0.18);
+}
+
+.panel-body h2,
+.panel-body p {
+  grid-column: 1 / -1;
 }
 
 .panel-body h2 {
-  margin: 0 0 4px;
+  margin: 0;
   color: #075e54;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .panel-body p {
@@ -78,12 +89,13 @@ input {
 }
 
 .panel-body button {
-  padding: 10px 12px;
+  padding: 7px 10px;
   border: 1px solid #cfe3de;
   border-radius: 10px;
   background: #fff;
   color: #075e54;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.25;
   text-align: left;
   cursor: pointer;
 }
@@ -101,15 +113,15 @@ input {
 }
 
 .phone {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  width: min(390px, 100%);
-  height: min(780px, calc(100dvh - 32px));
+  min-height: 0;
   overflow: hidden;
-  border: 10px solid #111;
-  border-radius: 36px;
+  border: 8px solid #111;
+  border-radius: 30px;
   background: var(--chat-bg);
-  box-shadow: 0 18px 50px rgba(11, 20, 26, 0.3);
+  box-shadow: 0 18px 50px rgba(11, 20, 26, 0.35);
 }
 
 /* Header */
@@ -144,8 +156,8 @@ input {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #fff;
-  font-size: 22px;
+  /* The clinic's gold logo on dark green, as on its reception wall. */
+  background: #0f2e22;
 }
 
 .chat-title {
@@ -170,7 +182,7 @@ input {
 
 .header-icons {
   display: flex;
-  gap: 16px;
+  gap: 12px;
 }
 
 /* Messages */
@@ -391,7 +403,7 @@ input {
 .input-field {
   flex: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 8px;
   min-width: 0;
   padding: 0 12px;
@@ -400,14 +412,26 @@ input {
   color: #54656f;
 }
 
-.input-field input {
+.input-field textarea {
   flex: 1;
   min-width: 0;
+  /* Four lines of 20px plus the padding */
+  max-height: 102px;
   padding: 11px 0;
   border: 0;
   outline: 0;
+  resize: none;
   color: var(--text);
+  font: inherit;
   font-size: 15px;
+  line-height: 20px;
+}
+
+/* The icons stay beside the last line as the box grows. */
+.input-field > span {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
 }
 
 /* The caret shows focus; a faint ring keeps it findable without breaking the look. */
@@ -437,58 +461,68 @@ input {
   cursor: default;
 }
 
-/* Mobile: the chat fills the screen */
+/* The campaign list opens from a bar on phones and on very low screens. */
 
-@media (max-width: 767px) {
-  .chat-page {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0;
-    height: 100dvh;
-    min-height: 0;
-    padding: 0;
-  }
-
-  .campaign-panel {
-    width: 100%;
-  }
-
-  /* Smaller text makes iPhones zoom in when the field is tapped. */
-  .input-field input {
-    font-size: 16px;
-  }
-
-  .input-bar {
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
-  }
-
+@media (max-width: 767px), (max-height: 639px) {
   .panel-toggle {
     display: block;
     width: 100%;
     padding: 9px;
     border: 0;
+    border-radius: 10px;
     background: #075e54;
     color: #fff;
     font-weight: 500;
+    cursor: pointer;
   }
 
   .panel-body {
     display: none;
-    border-radius: 0;
+    max-height: 34dvh;
+    overflow-y: auto;
   }
 
   .panel-body.open {
-    display: flex;
+    display: grid;
+  }
+}
+
+/* Mobile: the chat covers the lower part of the screen, below the website */
+
+@media (max-width: 767px) {
+  .chat-window {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    gap: 0;
+    width: 100%;
+    height: var(--sheet-height);
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    background: var(--bar);
+    box-shadow: 0 -8px 30px rgba(11, 20, 26, 0.3);
+  }
+
+  .panel-toggle {
+    border-radius: 0;
+  }
+
+  .panel-body {
+    border-radius: 0;
   }
 
   .phone {
-    flex: 1;
-    width: 100%;
-    height: auto;
-    min-height: 0;
     border: 0;
     border-radius: 0;
     box-shadow: none;
+  }
+
+  /* Smaller text makes iPhones zoom in when the field is tapped. */
+  .input-field textarea {
+    font-size: 16px;
+  }
+
+  .input-bar {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
   }
 }

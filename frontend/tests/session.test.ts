@@ -111,6 +111,7 @@ describe("duplicated tab", () => {
 
     const user = openChat();
     await waitFor(() => expect(bubbles()).toEqual([]));
+    await user.clear(input());
     await user.type(input(), "Hi{Enter}");
     await waitFor(() => expect(api.chat).toHaveBeenCalled());
     expect(body(api.chat, 0).session_id).not.toBe(copied.sessionId);

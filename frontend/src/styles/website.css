@@ -1,93 +1,486 @@
-/* Mock clinic website */
+/* Mock clinic website. The values come from DESIGN.md. */
+
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/source-sans-3/index.css";
 
 .site {
+  --ink: #1e2b2a;
+  --ink-muted: #4f615f;
+  --primary: #0f4c47;
+  --surface: #faf8f4;
+  --raised: #ffffff;
+  --tint: #e6f0ec;
+  --line: #ddd8cd;
+  --accent: #a84f2a;
+  --serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3 Variable", "Segoe UI", Helvetica, Arial, sans-serif;
+
   min-height: 100dvh;
-  padding-bottom: 96px;
-  background: #f7faf9;
-  line-height: 1.55;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-.site-header {
-  padding: 14px 24px;
-  border-bottom: 1px solid #dfe8e6;
-  background: #fff;
-}
-
-.site-header h1 {
-  max-width: 960px;
-  margin: 0 auto;
-  color: #075e54;
-  font-size: 22px;
-}
-
-.site main {
-  max-width: 960px;
+.site .wrap {
+  width: 100%;
+  max-width: 1088px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-.hero {
-  margin: 24px 0;
-  padding: 40px 28px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #075e54, #0a806d);
-  color: #fff;
-}
-
-.hero h2 {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 4vw, 36px);
-  line-height: 1.2;
-}
-
-.hero p {
-  max-width: 56ch;
+.site h1,
+.site h2,
+.site h3 {
   margin: 0;
+  color: var(--primary);
+  font-family: var(--serif);
+  text-wrap: balance;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+.site p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.site ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site a:not(.whatsapp-fab) {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+/* Header */
+
+.site-header {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.site .icon {
+  flex: none;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
 }
 
-.card {
-  padding: 16px 20px;
-  border: 1px solid #dfe8e6;
-  border-radius: 12px;
-  background: #fff;
+.site .header-call {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.card h3 {
-  margin: 0 0 6px;
-  color: #075e54;
+.site .header-call:hover {
+  border-color: var(--primary);
+}
+
+.site .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Hero */
+
+.hero {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--tint);
+}
+
+.hero h2::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 24px;
+  background: var(--accent);
+}
+
+.hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Pictures: a white mat and a thin line. */
+.photo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 6px solid var(--raised);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.hero-photo {
+  width: 320px;
+}
+
+.site .hero h2 {
+  max-width: 17ch;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+.site .hero p {
+  max-width: 56ch;
+  margin-top: 24px;
+  color: var(--ink-muted);
+  font-size: 19px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.site .actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  font-family: var(--sans);
   font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.card ul {
-  margin: 0;
-  padding-left: 18px;
+.site .actions .primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.site .actions .primary:hover {
+  background: #0b3a36;
+}
+
+.site .actions .secondary {
+  background: transparent;
+  color: var(--primary);
+}
+
+.site .actions .secondary:hover {
+  background: var(--raised);
+}
+
+.site .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sections */
+
+.site .section {
+  padding-top: 72px;
+}
+
+.site .section > h2 {
+  margin-bottom: 32px;
+  font-size: clamp(28px, 3vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Doctor */
+
+.doctor {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.doctor-photo {
+  width: 100%;
+}
+
+.site .doctor h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.site .doctor .doctor-role {
+  margin: 4px 0 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doctor figure {
+  margin: 24px 0 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+}
+
+.doctor blockquote {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.doctor figcaption {
+  max-width: 48ch;
+  color: var(--ink-muted);
+}
+
+/* The gap shows the line colour, which rules the cells in one or two columns. */
+.site .credentials {
+  display: grid;
+  gap: 1px;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.credentials li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--raised);
+}
+
+@media (min-width: 960px) {
+  .site .credentials {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.credentials strong {
+  display: block;
+  font-weight: 600;
+}
+
+.credentials li div span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Services: one ruled row per category */
+
+.service-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2.4fr;
+  gap: 8px 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.service-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.site .service-row h3 {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 14px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.site .service-row ul {
+  columns: 2 220px;
+  column-gap: 32px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.service-row li {
+  break-inside: avoid;
+  padding: 2px 0;
+}
+
+/* Visit */
+
+.visit {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: start;
 }
 
 .visit table {
+  width: 100%;
   border-collapse: collapse;
+  border-radius: 4px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.visit caption,
+.site .visit h3 {
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
 }
 
 .visit caption {
-  text-align: left;
+  padding-bottom: 12px;
+}
+
+.visit caption .icon,
+.visit h3 .icon {
+  margin-right: 8px;
+  vertical-align: -5px;
+}
+
+.site .visit .directions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.site .visit .directions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: 72px;
+  padding: 40px 0;
+  background: var(--primary);
+  color: #e6f0ec;
+  font-size: 15px;
+}
+
+.site-footer p + p {
+  margin-top: 4px;
+}
+
+.site .site-footer .social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 12px;
+}
+
+.site .site-footer a {
+  display: inline-block;
+  padding: 10px 0;
+  color: #fff;
+}
+
+.site .site-footer .footer-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 20px;
   font-weight: 600;
 }
 
 .visit th,
 .visit td {
-  padding: 4px 24px 4px 0;
+  padding: 16px;
+  border-top: 1px solid var(--line);
   text-align: left;
-  font-weight: 400;
+}
+
+.visit tr:first-child > * {
+  border-top: 0;
+}
+
+.visit th {
+  font-weight: 600;
+}
+
+.visit td {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .visit address {
   font-style: normal;
 }
+
+.site .visit address h3 {
+  margin-bottom: 8px;
+}
+
+.visit address p {
+  margin-bottom: 24px;
+}
+
+.visit address li {
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* WhatsApp button */
 
 .whatsapp-fab {
   position: fixed;
@@ -100,4 +493,75 @@
   border-radius: 50%;
   background: var(--whatsapp);
   box-shadow: 0 6px 18px rgba(11, 20, 26, 0.28);
+}
+
+/* Narrow screens: the reception photograph follows the text. */
+
+@media (max-width: 959px) {
+  .hero-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Phones */
+
+@media (max-width: 767px) {
+  .site .wrap {
+    padding: 0 20px;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .site .section {
+    padding-top: 48px;
+  }
+
+  .site .wordmark {
+    font-size: 18px;
+  }
+
+  /* The icon alone: the full number is in the button below. */
+  .site .header-call {
+    padding: 0;
+  }
+
+  .header-call span {
+    display: none;
+  }
+
+  .actions .button {
+    width: 100%;
+  }
+
+  .site-footer {
+    margin-top: 48px;
+    /* Room so the floating button does not cover the last line. */
+    padding-bottom: 104px;
+  }
+
+  .doctor,
+  .service-row,
+  .visit {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor {
+    gap: 24px;
+  }
+
+  .doctor-photo {
+    max-width: 320px;
+  }
+
+  .visit {
+    gap: 32px;
+  }
+
+  /* Everything can be scrolled into view above the chat. */
+  .site.chat-open {
+    padding-bottom: calc(var(--sheet-height) + 24px);
+  }
 }

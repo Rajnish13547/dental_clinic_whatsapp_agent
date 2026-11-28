@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { ChatPage } from "./pages/ChatPage";
+import { ChatWindow } from "./components/chat/ChatWindow";
 import { WebsitePage } from "./pages/WebsitePage";
 import { useChat } from "./state/useChat";
 
@@ -14,10 +14,10 @@ function useRoute() {
     return () => window.removeEventListener("popstate", onChange);
   }, []);
 
+  // The page is not scrolled: the visitor keeps their place while the chat opens and closes.
   const navigate = useCallback((to: string) => {
     window.history.pushState({}, "", to);
     setPath(to);
-    window.scrollTo?.(0, 0);
   }, []);
 
   return { path, navigate };
@@ -25,11 +25,19 @@ function useRoute() {
 
 export default function App() {
   const { path, navigate } = useRoute();
-  // Held here so the conversation survives a visit back to the website.
+  // Held here so the conversation survives closing the chat.
   const chat = useChat();
+  const chatOpen = path.replace(/\/$/, "") === "/chat";
 
-  if (path.replace(/\/$/, "") === "/chat") {
-    return <ChatPage chat={chat} onBack={() => navigate("/")} />;
+  function openChat() {
+    if (!chatOpen) return navigate("/chat");
+    document.querySelector<HTMLTextAreaElement>('[aria-label="Message"]')?.focus();
   }
-  return <WebsitePage onOpenChat={() => navigate("/chat")} />;
+
+  return (
+    <>
+      <WebsitePage chatOpen={chatOpen} onOpenChat={openChat} />
+      {chatOpen && <ChatWindow chat={chat} onClose={() => navigate("/")} />}
+    </>
+  );
 }

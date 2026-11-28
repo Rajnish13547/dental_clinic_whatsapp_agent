@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { FALLBACK_TEXT, MAX_TEXT_LENGTH, NEW_CHAT_NOTICE } from "../constants";
+import {
+  FALLBACK_TEXT,
+  MAX_TEXT_LENGTH,
+  NEW_CHAT_NOTICE,
+  OPENING_MESSAGE,
+} from "../constants";
 import { ApiError, getCampaigns, sendCampaign, sendText, tapButton } from "../services/api";
 import type {
   Button,
@@ -44,6 +49,9 @@ export interface Chat {
   messages: UiMessage[];
   isTyping: boolean;
   isConnecting: boolean;
+  /** What is typed but not yet sent. */
+  draft: string;
+  setDraft: (text: string) => void;
   send: (text: string) => void;
   tap: (campaign: CampaignRef, button: Button) => void;
   campaigns: Campaign[];
@@ -58,6 +66,8 @@ export function useChat(): Chat {
   const [stored] = useState(loadChat);
   const [sessionId, setSessionId] = useState(stored.sessionId);
   const [messages, setMessages] = useState<UiMessage[]>(stored.messages);
+  // A new chat offers the opening message, so reaching the clinic takes one tap.
+  const [draft, setDraft] = useState(stored.messages.length ? "" : OPENING_MESSAGE);
   const [isConnecting, setConnecting] = useState(false);
   const [pending, setPending] = useState(0);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -87,6 +97,7 @@ export function useChat(): Chat {
         const fresh = newChat();
         hasHistory.current = fresh.hasHistory;
         setMessages(fresh.messages);
+        setDraft(OPENING_MESSAGE);
         setSessionId(fresh.sessionId);
       }),
     [sessionId],
@@ -179,6 +190,8 @@ export function useChat(): Chat {
           const response = await sendCampaign(campaignId, sessionId, hasHistory.current);
           hasHistory.current = true;
           append(...noticeIfReset(response.session_reset), response.message);
+          // The patient will now answer the campaign. Their own words are left alone.
+          setDraft((text) => (text === OPENING_MESSAGE ? "" : text));
         } catch (error) {
           append(failureMessage(error));
         } finally {
@@ -198,6 +211,8 @@ export function useChat(): Chat {
     messages,
     isTyping: pending > 0,
     isConnecting,
+    draft,
+    setDraft,
     send,
     tap,
     campaigns,

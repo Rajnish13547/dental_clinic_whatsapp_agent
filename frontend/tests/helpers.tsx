@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 
@@ -69,9 +69,13 @@ export function stubApi() {
   return { chat, list, send, health };
 }
 
-export function openChat() {
+/** Opens the chat. Unless asked to keep it, the opening message is cleared for typing. */
+export function openChat({ keepOpening = false } = {}) {
   window.history.pushState({}, "", "/chat");
   render(<App />);
+  if (!keepOpening) {
+    fireEvent.change(screen.getByRole("textbox", { name: "Message" }), { target: { value: "" } });
+  }
   return userEvent.setup();
 }
 

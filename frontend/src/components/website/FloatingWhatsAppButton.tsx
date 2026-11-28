@@ -1,6 +1,14 @@
-export function FloatingWhatsAppButton({ onOpen }: { onOpen: () => void }) {
+import type { Ref } from "react";
+
+interface Props {
+  ref?: Ref<HTMLAnchorElement>;
+  onOpen: () => void;
+}
+
+export function FloatingWhatsAppButton({ ref, onOpen }: Props) {
   return (
     <a
+      ref={ref}
       className="whatsapp-fab"
       href="/chat"
       aria-label="Chat with us on WhatsApp"

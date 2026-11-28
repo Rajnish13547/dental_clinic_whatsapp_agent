@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import App from "../src/App";
 import { body, openChat, reply, stubApi } from "./helpers";
@@ -24,10 +24,59 @@ describe("website to chat", () => {
     expect(input()).toHaveFocus();
   });
 
-  it("returns to the website with the back arrow", async () => {
+  it("keeps the website visible and usable while the chat is open", async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("link", { name: "Chat with us on WhatsApp" }));
+
+    expect(screen.getByRole("dialog", { name: "Chat with Srishti Dental Clinic" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: /Srishti Dental Clinic/ })).toBeVisible();
+    expect(screen.getByRole("table", { name: "Opening hours" })).toBeVisible();
+    // The floating button would sit under the chat, so it is taken away.
+    expect(screen.queryByRole("link", { name: "Chat with us on WhatsApp" })).toBeNull();
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-modal", "true");
+  });
+
+  it("does not move the page when the chat opens or closes", async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    const scroll = vi.spyOn(window, "scrollTo");
+    await user.click(screen.getByRole("link", { name: "Chat with us on WhatsApp" }));
+    await user.click(screen.getByRole("button", { name: "Close chat" }));
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
+  it.each(["the back arrow", "the Escape key"])("closes with %s", async (way) => {
     const user = openChat();
-    await user.click(screen.getByRole("button", { name: "Back to website" }));
+    if (way === "the back arrow") await user.click(screen.getByRole("button", { name: "Close chat" }));
+    else await user.keyboard("{Escape}");
+
     expect(window.location.pathname).toBe("/");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("link", { name: "Chat with us on WhatsApp" })).toHaveFocus();
+  });
+
+  it("keeps the conversation when the chat is closed and opened again", async () => {
+    stubFetch().mockImplementation(async () => reply("Sure."));
+    const user = openChat();
+    await user.type(input(), "Hello{Enter}");
+    await screen.findByText("Sure.");
+    await user.click(screen.getByRole("button", { name: "Close chat" }));
+    await user.click(screen.getByRole("link", { name: "Chat with us on WhatsApp" }));
+    expect(screen.getByText("Hello")).toBeVisible();
+    expect(screen.getByText("Sure.")).toBeVisible();
+  });
+
+  it("opens over the website when /chat is loaded directly", () => {
+    openChat();
+    expect(screen.getByRole("dialog")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Our services" })).toBeVisible();
+  });
+
+  it("lets visitors call the clinic", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: "73861 02171" })).toHaveAttribute("href", "tel:+917386102171");
+    expect(screen.getByRole("link", { name: "040 484 431 46" })).toHaveAttribute("href", "tel:+914048443146");
   });
 
   it("shows the published hours", () => {
