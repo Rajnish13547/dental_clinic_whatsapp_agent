@@ -2,6 +2,9 @@
 
 CLINIC_PHONE = "+91 73861 02171"
 
+# The chat offers this text, unsent, in every new chat.
+OPENING_MESSAGE = "Hello, I would like to make an appointment."
+
 PRICE_LABEL = "_The final cost is confirmed after consultation._"
 
 TEMPLATES: dict[str, str] = {
@@ -26,6 +29,10 @@ TEMPLATES: dict[str, str] = {
     ),
     "ask_option": "Sure. Which would you like to book?\n{options}",
     "ask_service": "Sure. Which treatment or service would you like to book?",
+    "welcome_booking": (
+        "Hello! Thank you for contacting Srishti Dental Clinic. Which treatment or service would "
+        "you like to book? If you are not sure, reply *consultation*."
+    ),
     "campaign_ended": (
         "Thank you for your interest. *{campaign}* has ended. Please contact the clinic on "
         f"{CLINIC_PHONE} about current offers."

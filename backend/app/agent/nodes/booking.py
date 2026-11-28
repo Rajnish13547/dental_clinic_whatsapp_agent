@@ -47,6 +47,8 @@ def make_booking(data: ClinicData, now: Callable[[], datetime]):
 
         campaign = data.campaign(state.get("active_campaign_id", ""))
         booking = BookingRequest(**(state.get("booking") or empty_booking()))
+        if found.get("opening"):
+            return booking, TEMPLATES["welcome_booking"]
 
         chosen = resolve_option(found["chosen_option"], campaign, data) if found["chosen_option"] else ""
         is_new_option = bool(chosen) and chosen != booking["option"]

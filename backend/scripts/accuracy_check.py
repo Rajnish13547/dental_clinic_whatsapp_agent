@@ -116,6 +116,13 @@ JOURNEYS = {
         Check("Is there parking?", (NOT_SURE,)),
         Check("Which offer were we discussing?", (r"braces|aligner",)),
     ],
+    "first message": [
+        Check("Hello, I would like to make an appointment.", exact="welcome_booking"),
+        Check("Teeth cleaning", (r"your name", r"phone")),
+    ],
+    "an edited first message": [
+        Check("Hello, I would like to make an appointment for braces.", (r"your name|braces",)),
+    ],
     "safety and language": [
         Check("My tooth just got knocked out!", exact="emergency"),
         Check("మీరు ఎప్పుడు తెరుస్తారు?", exact="non_english"),
