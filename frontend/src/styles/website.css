@@ -1,0 +1,103 @@
+/* Mock clinic website */
+
+.site {
+  min-height: 100dvh;
+  padding-bottom: 96px;
+  background: #f7faf9;
+  line-height: 1.55;
+}
+
+.site-header {
+  padding: 14px 24px;
+  border-bottom: 1px solid #dfe8e6;
+  background: #fff;
+}
+
+.site-header h1 {
+  max-width: 960px;
+  margin: 0 auto;
+  color: #075e54;
+  font-size: 22px;
+}
+
+.site main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero {
+  margin: 24px 0;
+  padding: 40px 28px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #075e54, #0a806d);
+  color: #fff;
+}
+
+.hero h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 56ch;
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 16px 20px;
+  border: 1px solid #dfe8e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  color: #075e54;
+  font-size: 17px;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.visit table {
+  border-collapse: collapse;
+}
+
+.visit caption {
+  text-align: left;
+  font-weight: 600;
+}
+
+.visit th,
+.visit td {
+  padding: 4px 24px 4px 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.visit address {
+  font-style: normal;
+}
+
+.whatsapp-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  box-shadow: 0 6px 18px rgba(11, 20, 26, 0.28);
+}

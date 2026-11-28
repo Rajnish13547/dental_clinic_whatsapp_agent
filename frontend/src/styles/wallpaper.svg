@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Original dental doodles drawn for this project -->
+  <g fill="none" stroke="#6b5b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.11">
+    <path d="M22 20c6-7 13-3 17-2 4-1 11-5 17 2 6 8 0 18-3 25-2 6-2 16-7 16s-3-13-7-13-2 13-7 13-5-10-7-16c-3-7-9-17-3-25z"/>
+    <path d="M112 24l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path d="M170 22h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8h-22l-12 11v-11h-6a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z"/>
+    <path d="M176 36h28M176 44h18"/>
+    <path d="M20 108l44-22 4 8-44 22zM52 92l-4-8M57 89l-4-8M62 87l-4-8"/>
+    <circle cx="118" cy="104" r="16"/>
+    <path d="M110 108q8 8 16 0M112 99h.5M124 99h.5"/>
+    <path d="M184 96c0-9 14-9 14 0 0-9 14-9 14 0 0 11-14 19-14 19s-14-8-14-19z"/>
+    <path d="M34 160h26v30a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10zM60 168h6a8 8 0 0 1 0 16h-6M40 150v-6M50 152v-8"/>
+    <path d="M106 168l12-14 12 14M118 154v34M108 188h20"/>
+    <circle cx="196" cy="176" r="18"/>
+    <path d="M196 164v12l9 6"/>
+    <path d="M78 52l5 5M83 52l-5 5M150 130l6 6M156 130l-6 6M80 214l5 5M85 214l-5 5M152 218h.5M222 130h.5M90 140h.5M4 74h.5M148 76h.5"/>
+  </g>
+</svg>
