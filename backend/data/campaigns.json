@@ -1,0 +1,48 @@
+{
+  "campaigns": [
+    {
+      "id": "checkup-camp",
+      "name": "Free Dental Check-up Camp",
+      "message": "*Free Dental Check-up Camp* 🦷\nSunday, 17 January 2027, 11:00 AM to 5:00 PM\nSrishti Dental Clinic, Madhapur\nIncludes a dental check-up, oral hygiene guidance and treatment advice. Only 40 slots.",
+      "event_date": "2027-01-17",
+      "valid_until": "2027-01-17",
+      "location": "Srishti Dental Clinic, 1st Floor, K.R.B. House, H. No. 1-65/29, Road No. 9, Kakatiya Hills, Madhapur, Hyderabad - 500 081",
+      "inclusions": ["Dental check-up", "Oral hygiene guidance", "Treatment advice"],
+      "slots": "40 slots in total, in three time windows",
+      "price": "Free",
+      "eligibility": "Adults and children, one slot per person",
+      "options": [
+        {"id": "camp-11", "label": "11 AM to 1 PM", "service_id": "consultation", "start": "11:00", "end": "13:00"},
+        {"id": "camp-13", "label": "1 PM to 3 PM", "service_id": "consultation", "start": "13:00", "end": "15:00"},
+        {"id": "camp-15", "label": "3 PM to 5 PM", "service_id": "consultation", "start": "15:00", "end": "17:00"}
+      ]
+    },
+    {
+      "id": "whitening-offer",
+      "name": "Teeth Whitening Festive Offer",
+      "message": "*Teeth Whitening Festive Offer* ✨\n25% off teeth whitening\nIn-office: ₹9,000 (regular ₹12,000)\nTake-home kit: ₹5,250 (regular ₹7,000)\nValid until 31 January 2027. Consultation required; terms apply.\n_The final cost is confirmed after consultation._",
+      "valid_until": "2027-01-31",
+      "discount_percent": 25,
+      "eligibility": "Patients found suitable at consultation",
+      "terms": ["Consultation required first", "One offer per patient", "Cannot be combined with other offers"],
+      "options": [
+        {"id": "whitening-office", "label": "In-office whitening", "service_id": "teeth-whitening", "price": 9000, "regular_price": 12000},
+        {"id": "whitening-home", "label": "Take-home whitening kit", "service_id": "teeth-whitening", "price": 5250, "regular_price": 7000}
+      ]
+    },
+    {
+      "id": "braces-aligners",
+      "name": "Braces and Aligners Consultation",
+      "message": "*Braces and Aligners Consultation* 😁\nFree consultation with Dr. A. Manasa for braces or Invisalign clear aligners.\n6 or 12 month no-cost EMI on treatment plans of ₹30,000 or more.\nValid until 31 January 2027.\n_The final cost is confirmed after consultation._",
+      "valid_until": "2027-01-31",
+      "price": "Free consultation",
+      "doctor": "Dr. A. Manasa",
+      "emi": {"months": [6, 12], "type": "no-cost EMI", "minimum_plan": 30000},
+      "eligibility": "Teenagers and adults",
+      "options": [
+        {"id": "braces-consult", "label": "Braces consultation", "service_id": "braces"},
+        {"id": "aligners-consult", "label": "Invisalign / clear aligners consultation", "service_id": "invisalign"}
+      ]
+    }
+  ]
+}

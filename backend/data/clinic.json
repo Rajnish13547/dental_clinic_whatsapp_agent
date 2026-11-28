@@ -1,0 +1,319 @@
+{
+  "source": "Srishti Dental Clinic business knowledge base, compiled from srishtidentalclinic.com (November 2026)",
+  "business": {
+    "name": "Srishti Dental Clinic",
+    "also_written": "Srishti Dental",
+    "tagline": "Transforming Your Smile, Transforming Your Life.",
+    "other_lines": [
+      "Creating Beautiful Smiles, One Patient At a Time",
+      "Experience Painless Dentistry, Enjoy a Healthy Smile."
+    ],
+    "founded": "2015, with the aim of offering international-standard dental care to the local population",
+    "location": "Madhapur, Hyderabad (single branch)",
+    "positioning": "Complete dental care under one roof, from routine check-ups to implants and full mouth rehabilitation; friendly, homely, comfortable setting; one-on-one personalised treatment plans; modern technology and painless dentistry",
+    "highlights": ["6,000+ smiles transformed", "7,400+ teeth saved"]
+  },
+  "contact": {
+    "address": "1st Floor, K.R.B. House, H. No. 1-65/29, Road No. 9, Kakatiya Hills, Madhapur, Hyderabad - 500 081",
+    "phones": ["73861 02171", "73861 02124", "040 484 431 46"],
+    "whatsapp": "+91 73861 02171 (booking, enquiries and emergencies)",
+    "social": {
+      "facebook": "srishtidentalclinic",
+      "instagram": "@srishtidentalclinic",
+      "youtube": "@SrishtiDentalMadhapur"
+    },
+    "reviews": "Patient reviews are on the clinic's Google Maps listing"
+  },
+  "hours": {
+    "timezone": "Asia/Kolkata",
+    "weekly": {
+      "monday": null,
+      "tuesday": ["09:00", "20:00"],
+      "wednesday": ["09:00", "20:00"],
+      "thursday": ["09:00", "20:00"],
+      "friday": ["09:00", "20:00"],
+      "saturday": ["09:00", "20:00"],
+      "sunday": ["11:00", "17:00"]
+    },
+    "summary": "Monday closed. Tuesday to Saturday 9:00 AM to 8:00 PM. Sunday 11:00 AM to 5:00 PM."
+  },
+  "doctor": {
+    "name": "Dr. A. Manasa",
+    "role": "Founder and lead dentist, named as the treating doctor on every treatment page",
+    "qualification": "BDS from Meghana Institute of Dental Sciences, Nizamabad, completed in 2011",
+    "background": "Refined her skills under experienced dentists in Hyderabad and Chennai before founding the clinic in 2015",
+    "training": [
+      "Maxicourse by the American Association of Implant Dentistry (AAID) under Dr. Shankar Iyer",
+      "Bioclear concept under Dr. Prateik Gupta",
+      "Keeps taking advanced courses"
+    ],
+    "philosophy": "Do what you love, love what you do. Dentistry is a blend of art and science aimed at improving confidence and quality of life."
+  },
+  "service_categories": {
+    "Pain Relief": ["Root canal treatment", "Single-sitting root canal", "Wisdom tooth removal", "Bleeding gum treatment", "TMJ/TMD treatment"],
+    "Cosmetic": ["Braces", "Invisalign (invisible braces / clear aligners)", "Veneers and laminates", "Digital smile designing", "Teeth whitening", "Smile makeover"],
+    "Teeth Replacement": ["Dental implants", "Crown and bridge", "Dentures", "Full mouth rehabilitation", "Missing tooth treatment"],
+    "Preventive": ["Teeth cleaning", "Kids' dental care", "Bad breath treatment", "Fluoride application and dental sealants"],
+    "Emergency": ["Emergency dental care"],
+    "Specialities": ["Cosmetic dental treatment", "Missing tooth treatment", "Painless dental treatment"]
+  },
+  "services": [
+    {
+      "id": "consultation",
+      "name": "Consultation / Smile Analysis Consult",
+      "category": "Booking",
+      "details": ["New patients usually begin with a consultation or Smile Analysis Consult with Dr. Manasa."]
+    },
+    {
+      "id": "root-canal",
+      "name": "Root Canal Treatment (RCT)",
+      "category": "Pain Relief",
+      "details": [
+        "Replaces infected or damaged pulp (the nerve and blood vessel tissue inside the tooth) and fills the canals so the tooth keeps working.",
+        "Signs: sudden pain, sensitivity to hot or cold, pain on chewing, gum or facial swelling, pus near the tooth.",
+        "Causes: untreated decay, decay under deep fillings, trauma, grinding, long-standing cracks, advanced gum disease.",
+        "Steps: remove decay and infection, shape the canals, fill them, restore the tooth.",
+        "Aftercare: follow hygiene instructions, limit sugar, attend check-ups, follow-up visit 6 to 12 months later.",
+        "Benefits: saves the natural tooth, high success rate, prevents spread of infection and bone loss."
+      ]
+    },
+    {
+      "id": "single-sitting-rct",
+      "name": "Single Sitting Root Canal",
+      "category": "Pain Relief",
+      "details": [
+        "The whole root canal is completed in one visit, using a local anaesthetic.",
+        "Signs: severe toothache, sensitivity, gum swelling, discoloured tooth, persistent bad breath or taste.",
+        "Steps: X-rays, local anaesthetic, remove pulp, clean and disinfect canal, fill, seal with filling or crown.",
+        "Takes about one hour (complex cases longer). Mild sensitivity can last a few days and usually fades within a week."
+      ]
+    },
+    {
+      "id": "wisdom-tooth-removal",
+      "name": "Wisdom Tooth Removal",
+      "category": "Pain Relief",
+      "details": [
+        "Surgical or simple extraction of troublesome third molars.",
+        "Needed for: jaw or nearby tooth pain, difficulty opening the mouth, swollen gums, infection or decay.",
+        "Steps: X-rays, local anaesthetic, small gum incision, tooth loosened and removed (sometimes in pieces), stitches.",
+        "Recovery: mild swelling and discomfort for a few days; pain relievers help; Dr. Manasa gives written aftercare."
+      ]
+    },
+    {
+      "id": "bleeding-gum",
+      "name": "Bleeding Gum Treatment",
+      "category": "Pain Relief",
+      "details": [
+        "Treats gum disease and plaque build-up at the gumline.",
+        "Symptoms: red, swollen or tender gums, bleeding on brushing, bad breath, receding gums.",
+        "Treatment: gum examination, deep cleaning (scaling and root planing), antimicrobial mouthwash or antibiotics if needed; gum surgery or extraction only in severe cases."
+      ]
+    },
+    {
+      "id": "tmj",
+      "name": "TMJ / TMD Treatment",
+      "category": "Pain Relief",
+      "details": [
+        "For jaw joint problems.",
+        "Symptoms: jaw pain, clicking or popping, trouble opening or closing the mouth, headaches, earaches.",
+        "Causes: teeth grinding, clenching, misaligned bite.",
+        "Treatment: exam first; mild cases use stress reduction, jaw exercises, diet changes and medication; severe cases use mouthguards or splints."
+      ]
+    },
+    {
+      "id": "braces",
+      "name": "Braces",
+      "category": "Cosmetic",
+      "details": [
+        "Brackets, wires and elastic bands that straighten teeth.",
+        "Treats crooked or crowded teeth, overbite, underbite, crossbite and gaps.",
+        "Steps: consultation with X-rays and digital images, bonding brackets, regular wire adjustments.",
+        "Duration: roughly 12 months or longer depending on severity. Cost depends on the braces type and case.",
+        "Soreness after fitting is normal and fades in a few days; eat soft foods; sports are fine with a mouthguard; a retainer is worn full-time for a few months, then at night."
+      ]
+    },
+    {
+      "id": "invisalign",
+      "name": "Invisalign / Invisible Braces (clear aligners)",
+      "category": "Cosmetic",
+      "details": [
+        "Transparent removable aligners that gradually straighten teeth.",
+        "Steps: consultation, precise digital scans, custom aligner series; a new set about every two weeks.",
+        "Benefits: nearly invisible, removable for eating and cleaning, no wires or brackets, typically fewer visits.",
+        "Total duration is not published; cost is discussed at consultation."
+      ]
+    },
+    {
+      "id": "veneers",
+      "name": "Veneers and Laminates",
+      "category": "Cosmetic",
+      "details": [
+        "Ultra-thin porcelain or composite shells bonded to the front of teeth.",
+        "Fix chips, cracks, gaps, discolouration and irregular shapes.",
+        "Steps: consultation, small enamel removal, impressions sent to a lab (temporaries may be fitted), final bonding. Usually a few appointments."
+      ]
+    },
+    {
+      "id": "digital-smile-design",
+      "name": "Digital Smile Designing",
+      "category": "Cosmetic",
+      "details": [
+        "Software preview of your future smile before treatment.",
+        "Steps: consultation, digital photos of teeth, gums and face, analysis and plan, patient input on shape, colour and size, then treatment.",
+        "Shows how veneers, whitening or orthodontics could look."
+      ]
+    },
+    {
+      "id": "teeth-whitening",
+      "name": "Teeth Whitening",
+      "category": "Cosmetic",
+      "details": [
+        "Removes stains from ageing, lifestyle habits or medication.",
+        "In-office: gel activated with a special light, about one hour, immediate results.",
+        "Take-home kit: custom trays with professional-grade gel, results within a few weeks."
+      ]
+    },
+    {
+      "id": "smile-makeover",
+      "name": "Smile Makeover",
+      "category": "Cosmetic",
+      "details": [
+        "A combined plan for discoloured, chipped, cracked, gapped, misaligned or worn teeth.",
+        "May include whitening, veneers, crowns, orthodontics and implants, tailored after consultation."
+      ]
+    },
+    {
+      "id": "dental-implants",
+      "name": "Dental Implants",
+      "category": "Teeth Replacement",
+      "details": [
+        "A titanium post replaces the root of a missing tooth and carries a natural-looking crown.",
+        "Suits people who lost teeth to decay, injury or gum disease.",
+        "Steps: consultation and examination, tailored plan, implant placement under local anaesthesia, crown fitting.",
+        "Benefits: stable like natural teeth, fuses with the jawbone, prevents bone loss, long-lasting with care and check-ups."
+      ]
+    },
+    {
+      "id": "crown-bridge",
+      "name": "Crown and Bridge",
+      "category": "Teeth Replacement",
+      "details": [
+        "Crowns cap damaged or weak teeth; bridges fill gaps using neighbouring teeth or implants.",
+        "Materials: porcelain, ceramic and metal alloys."
+      ]
+    },
+    {
+      "id": "dentures",
+      "name": "Dentures",
+      "category": "Teeth Replacement",
+      "details": [
+        "Removable replacement teeth.",
+        "Types: complete dentures, partial dentures, implant-supported dentures (more stable).",
+        "Starts with a Smile Analysis Consult and a treatment plan with cost."
+      ]
+    },
+    {
+      "id": "full-mouth-rehab",
+      "name": "Full Mouth Rehabilitation",
+      "category": "Teeth Replacement",
+      "details": [
+        "One comprehensive plan for extensive problems across most teeth.",
+        "For missing teeth, decay, gum disease, bite problems and worn teeth.",
+        "May combine implants, crowns, bridges, veneers, gum treatment and orthodontics."
+      ]
+    },
+    {
+      "id": "missing-tooth",
+      "name": "Missing Tooth Treatment",
+      "category": "Teeth Replacement",
+      "details": [
+        "Replacement options for missing teeth, such as implants, bridges and dentures, chosen after examination.",
+        "Dr. Manasa recommends the option that suits the patient."
+      ]
+    },
+    {
+      "id": "teeth-cleaning",
+      "name": "Teeth Cleaning",
+      "category": "Preventive",
+      "details": [
+        "Removes plaque, tartar and surface stains from teeth and gums, with hygiene advice.",
+        "Suitable for children and adults; prevents decay and gum disease and freshens breath. A recommended frequency is not published."
+      ]
+    },
+    {
+      "id": "kids-dental-care",
+      "name": "Kids' Dental Care",
+      "category": "Preventive",
+      "details": [
+        "Check-ups, cleanings, fluoride, sealants and fillings for children.",
+        "Emphasis on starting early and prevention, with home-care education for parents."
+      ]
+    },
+    {
+      "id": "bad-breath",
+      "name": "Bad Breath Treatment",
+      "category": "Preventive",
+      "details": [
+        "Finds the cause (hygiene, gum problems, decay, dry mouth, smoking, medication, medical conditions) and treats it.",
+        "May include professional cleaning, gum therapy, decay treatment and tongue-cleaning guidance."
+      ]
+    },
+    {
+      "id": "fluoride-sealants",
+      "name": "Fluoride Application and Sealants",
+      "category": "Preventive",
+      "details": [
+        "Fluoride gel or varnish strengthens enamel; sealants coat deep grooves on molars and premolars.",
+        "Both are quick and painless; ideal for children and teens. Patients may be asked to avoid eating or drinking briefly after fluoride."
+      ]
+    },
+    {
+      "id": "emergency-care",
+      "name": "Emergency Dental Care",
+      "category": "Emergency",
+      "details": [
+        "Emergencies are prioritised and patients are advised to stay calm and call.",
+        "Covers severe toothache, knocked-out tooth, broken or chipped tooth, abscess, lost filling or crown, mouth or jaw injury.",
+        "The clinic gives phone guidance, books an immediate appointment when needed, and provides pain relief, emergency repair and infection management.",
+        "What to do on Mondays or after hours is not published; ask the clinic."
+      ]
+    },
+    {
+      "id": "painless-dentistry",
+      "name": "Painless Dental Treatment",
+      "category": "Specialities",
+      "details": [
+        "A calm environment, step-by-step explanations, pauses if the patient is uncomfortable, and treatment starts only once the area is fully numb.",
+        "Local anaesthetic given as gently as possible; modern equipment to reduce discomfort."
+      ]
+    }
+  ],
+  "appointment_process": [
+    "Book through the website's Book An Appointment button, WhatsApp, or phone.",
+    "New patients usually begin with a consultation or Smile Analysis Consult with Dr. Manasa."
+  ],
+  "payment_and_insurance": {
+    "payment": "Pricing is described as affordable, competitive and transparent. Costs are explained after the consultation, based on the case. Flexible payment options and financing plans are available (for example for implants, whitening and Invisalign).",
+    "insurance": "Not published",
+    "treatment_prices": "Not published. Costs are explained after a consultation, based on the case."
+  },
+  "faqs": [
+    {"question": "Where is the clinic and when is it open?", "answer": "In Madhapur, Hyderabad. Closed Monday; open Tuesday to Saturday 9 AM to 8 PM and Sunday 11 AM to 5 PM."},
+    {"question": "Who is the doctor?", "answer": "Dr. A. Manasa, BDS 2011, with AAID implant training."},
+    {"question": "Do you do painless treatment or root canal in one sitting?", "answer": "Yes, with local anaesthesia. Single-sitting root canal takes about an hour."},
+    {"question": "Do you offer Invisalign and braces?", "answer": "Yes, both. A consultation comes first and cost is discussed there."},
+    {"question": "How much does it cost?", "answer": "Prices are not published. Book a consultation, or call or WhatsApp 73861 02171."},
+    {"question": "What if I have a dental emergency?", "answer": "Call or WhatsApp 73861 02171."},
+    {"question": "Do you treat children?", "answer": "Yes: kids' dental care, cleaning, fluoride and sealants."},
+    {"question": "How do I book?", "answer": "WhatsApp, phone, or the website booking button."}
+  ],
+  "known_gaps": [
+    "Treatment prices: not published",
+    "Email address: not published",
+    "Insurance details: not published",
+    "Parking information: not published",
+    "Years of experience: sources disagree, so it is unknown",
+    "Durations for implants, crowns, dentures, veneers, whitening aftercare and full mouth rehabilitation: not published",
+    "What to do on Mondays or after hours: not published"
+  ]
+}
