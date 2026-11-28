@@ -49,6 +49,15 @@ attachments or voice notes, languages other than English, and storing conversati
    confirmed or sent, and gives the clinic number.
 4. **Not Interested:** a short, polite reply, an optional question about the reason, no pushing.
 5. **Typed questions:** answered with the newest campaign's details.
+6. A reason given after declining is thanked, nothing more. An unclear choice of option is asked
+   again.
+
+## Journey 3: Returning to the chat
+
+1. A refresh keeps the conversation and the campaign buttons.
+2. A new or duplicated tab starts empty.
+3. If the service lost the memory, the chat says a new chat has started, disables earlier
+   buttons and carries on.
 
 ## Acceptance Criteria
 
@@ -58,8 +67,8 @@ attachments or voice notes, languages other than English, and storing conversati
 | AC-02 | The chat shows header, wallpaper, bubbles with tails, timestamps, ticks, typing indicator and input bar | FR-002 |
 | AC-03 | At least 15 business questions are answered politely, briefly and in line with the data | FR-005, FR-007, FR-010, SC-002 |
 | AC-04 | At least 10 unknown or off-topic questions produce no invented fact | FR-006, FR-009, SC-003 |
-| AC-05 | Every price shown is stored data and labelled as a sample | FR-011 |
-| AC-06 | A demo notice is visible outside the phone frame | FR-012 |
+| AC-05 | No price is quoted for a service; the reply explains the consultation route and gives the contact | FR-011 |
+| AC-06 | A stated campaign price comes from campaign data and carries the consultation note | FR-012 |
 | AC-07 | Three campaign buttons and a random button each show a campaign with two buttons | FR-013 to FR-015, SC-004 |
 | AC-08 | "I'm Interested" names the campaign, lists options and asks no personal details | FR-017 |
 | AC-09 | Typed follow-ups reflect the newest campaign; general questions still work | FR-016, SC-005 |

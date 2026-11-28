@@ -40,8 +40,10 @@ Date: 2026-11-28. No open "NEEDS CLARIFICATION" items remain.
   then a second call only when a free-form answer is needed.
 - **Rationale**: The default method relies on forced tool calling; the JSON schema method uses
   the model's structured output feature.
-- **Open verification**: Using it together with `effort` was not confirmed in documentation. An
-  early smoke test covers it. Fallback: bind the schema without the effort setting.
+- **Offline check (2026-11-28)**: With `langchain-anthropic` 1.7.13 the request carries both
+  `output_config.effort` and `output_config.format`, and no sampling parameters.
+- **Live check (2026-11-28)**: `backend/scripts/smoke_model.py` passed on `claude-haiku-5-5`
+  with effort `low`, for both structured output and a plain reply.
 - **Source**:
   <https://reference.langchain.com/python/langchain-anthropic/chat_models/ChatAnthropic/with_structured_output>
 
@@ -56,9 +58,13 @@ Date: 2026-11-28. No open "NEEDS CLARIFICATION" items remain.
 ## R7. Price protection
 
 - **Decision**: A guard node checks every currency amount and percentage in a model reply against
-  the data files. Unknown figures replace the reply with the "not sure" message; known figures get
-  the sample label.
+  the active campaign's stored figures. In business mode none are allowed. A disallowed figure
+  replaces the reply with the "not sure" message; a campaign figure gets the consultation note.
 - **Rationale**: Prompt rules alone cannot guarantee Principle III.
+- **Also checked**: Numbers with thousands separators and no currency sign, apart from figures
+  that appear in the clinic data. A campaign amount written as a bare number still gets the note.
+- **Known limit**: Within a campaign, the guard cannot tell whether a figure belongs to the right
+  option. Small bare numbers without a currency sign are not checked.
 - **Alternatives**: A second model call to review replies (slower and not deterministic).
 
 ## R8. Browser session
@@ -89,6 +95,9 @@ Date: 2026-11-28. No open "NEEDS CLARIFICATION" items remain.
 - **Decision**: Hosted tracing (for example LangSmith) stays off. Logs record status, route and
   timing only.
 - **Rationale**: Traces or message logs would store conversations and personal details.
+- **How**: The server's access log is off; the app logs method, route template, status and time.
+  Model and HTTP library loggers are held at warning level, so debug settings cannot print
+  request bodies.
 
 ## R12. Frontend language and routing
 
@@ -99,3 +108,12 @@ Date: 2026-11-28. No open "NEEDS CLARIFICATION" items remain.
 
 - **Decision**: Create the environment with `uv` using Python 3.12.
 - **Rationale**: The system Python is 3.9.6, which is too old for current LangChain packages.
+
+## R14. Live results (2026-11-28)
+
+- **Accuracy check**: 52 of 52 checks passed on `claude-haiku-5-5` at effort `low`, at about
+  US$0.03 a run. Replies took about 1 to 4 seconds in the local runs (SC-007).
+- **Local scenarios**: 21 of 21 quickstart checks passed in a headless browser.
+- **Found and fixed**: dates and amounts written for machines; "Saturday" read as today; older
+  campaigns recalled in campaign mode, which the guard then blocked.
+- **Note**: Results come from single runs; a model's wording and classification can vary.

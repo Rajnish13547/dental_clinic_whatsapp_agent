@@ -33,7 +33,7 @@ storage for visible messages.
 **Constraints**: Single backend process; message limit 1,000 characters; no conversation or
 personal data in files, databases, logs or tracing tools
 
-**Scale/Scope**: Demonstration and grading traffic; 2 screens; 4 endpoints; 3 campaigns
+**Scale/Scope**: Grading and trial traffic; 2 screens; 4 endpoints; 3 campaigns
 
 ## Constitution Check
 
@@ -43,7 +43,7 @@ personal data in files, databases, logs or tracing tools
 |---|---|---|---|
 | I. Spec First | Five authoritative files in `/specs`, written before code | Pass | Pass |
 | II. Grounded Answers | Data files in the prompt, templates for fixed replies, reply guard | Pass | Pass |
-| III. Sample Data | Separate sample files, guard adds the label, demo notice | Pass | Pass |
+| III. Prices and Offers | No service prices; the guard allows only the active campaign's figures | Pass | Pass |
 | IV. Campaigns | Deterministic button handling, newest campaign is context | Pass | Pass |
 | V. WhatsApp Look | Styling rules in `ui-spec.md`, panel with 3 + random | Pass | Pass |
 | VI. Session Memory | In-memory checkpointer keyed by tab session id, one worker | Pass | Pass |
@@ -78,9 +78,9 @@ backend/
 │   ├── main.py          # app, CORS, error handlers
 │   ├── config.py        # environment settings
 │   ├── api/             # routes and request/response models
-│   ├── agent/           # state, graph, nodes, prompts, templates, model, guard, tools
+│   ├── agent/           # state, graph, nodes, prompts, templates, model, guard, tools, sessions
 │   └── data/            # loading and validating data files
-├── data/                # clinic.json, sample_prices.json, campaigns.json
+├── data/                # clinic.json, campaigns.json
 ├── scripts/             # model smoke test, accuracy check
 ├── tests/
 ├── requirements.txt
@@ -105,6 +105,8 @@ README.md
 
 **Structure Decision**: Separate `backend/` and `frontend/` folders, as Principle VII requires.
 
+`app/logs.py` configures logging that records method, route, status and time only.
+
 ## Delivery Order
 
 1. Commit the constitution and specs (no code).
@@ -119,6 +121,7 @@ README.md
 |---|---|---|
 | Free backend sleeps after 15 idle minutes | About 1 minute wake-up; memory lost | Wake on page load, long timeout, "new chat" notice; a paid always-on plan removes both |
 | Public endpoint uses a paid API key | Unwanted spend | Length and session limits; set a spend limit in the Anthropic Console |
-| Effort and structured output untested together in `langchain-anthropic` | Rework of model layer | Smoke test as an early task |
+| The model reads a typed message differently from what was meant | Wrong route or date | The accuracy check repeats real journeys; run it after any prompt change |
 | Campaign dates pass before grading | Offers look expired | Dates live in one data file and are easy to move |
-| Booking details go to the model provider | Real details leave the app | Demo notice asks testers not to enter real details |
+| Booking details go to the model provider | Real details leave the app | No on-screen warning since constitution 2.0.0; review before deployment |
+| Campaign offers appear under a real clinic's name with no notice | Visitors could believe them | Confirm with the clinic, or limit who gets the link |

@@ -5,15 +5,14 @@
 | File | Source | Contents |
 |---|---|---|
 | `clinic.json` | Knowledge base PDF | business, contact, hours, doctor, services, appointment process, payment and insurance, FAQs, known gaps |
-| `sample_prices.json` | Invented | `sample: true`, currency, price ranges per service |
-| `campaigns.json` | Invented | `sample: true`, three campaigns |
+| `campaigns.json` | Written for this project | three campaigns |
 
-Validation at start-up: required keys present, `sample: true` on invented files, every price and
-campaign option refers to a known service, campaign dates are valid and the camp day is not a
-Monday. The service stops with a clear error if a check fails.
+Validation at start-up: required keys present, every campaign option refers to a known service,
+campaign dates are valid and the camp day is not a Monday. The service stops with a clear error
+if a check fails.
 
 Payment is recorded as "flexible payment options and financing plans (for example implants,
-whitening and Invisalign)". Insurance, email and parking are recorded as not published.
+whitening and Invisalign)". Treatment prices, insurance, email and parking are recorded as not published.
 
 ## Session state (in memory, one per session id)
 
@@ -22,11 +21,13 @@ whitening and Invisalign)". Insurance, email and parking are recorded as not pub
 | `messages` | list of messages | appended each turn; last 40 are sent to the model |
 | `active_campaign_id` | string or empty | newest campaign sent |
 | `active_campaign_message_id` | string or empty | only this message's buttons are accepted |
-| `campaign_responses` | map of campaign to `interested` / `not_interested` | latest tap wins |
-| `reason_asked` | set of campaign ids | the reason for declining is asked at most once |
+| `campaign_responses` | map of campaign to `interested` / `not_interested` | latest tap wins; sending the campaign again clears it |
+| `reason_asked` | list of campaign ids | the reason for declining is asked at most once |
+| `awaiting_reason` | campaign id or empty | set when the reason is asked; cleared by the next message |
 | `booking` | booking request | see below |
 
-At most 500 sessions are held; the oldest is removed first.
+At most 500 sessions are held; the least recently used idle session is removed first. Requests
+for one session run one at a time.
 
 ## Booking request
 
@@ -35,11 +36,12 @@ At most 500 sessions are held; the oldest is removed first.
 | `option` | a service or campaign option the patient chose |
 | `name` | 1 to 60 characters |
 | `phone` | 10-digit Indian mobile starting 6 to 9, optional `+91` |
-| `preferred_date` | today or later in India time; not a Monday |
-| `preferred_time` | Tuesday to Saturday 09:00 to 20:00; Sunday 11:00 to 17:00 |
+| `preferred_date` | `YYYY-MM-DD`, today or later in India time; not a Monday |
+| `preferred_time` | `HH:MM` from opening up to, not including, closing: Tuesday to Saturday 09:00 to 20:00, Sunday 11:00 to 17:00; later than now if the date is today |
 | `stage` | `none`, `collecting`, `summarised`, `declined` |
 
-For the check-up camp the date is fixed and the patient picks one of its time windows.
+For the check-up camp the date is fixed and the patient picks one of its time windows, so only
+name and phone are asked. Declining clears the name, phone, date and time.
 
 ```text
 none ──choose option──> collecting ──all fields valid──> summarised
@@ -59,32 +61,14 @@ summarised ──patient changes a detail──> collecting or summarised
 | `campaign` | campaign id, campaign message id and two buttons, for campaign messages |
 | `created_at` | ISO 8601 time |
 
-## Proposed sample data (owner to review)
+The browser also keeps a tick status for patient messages and marks its own "A new chat has
+started" line; neither is sent to the service.
 
-All figures are invented for testing. Amounts are in rupees. Each campaign also has a message
-text; a message that shows a price ends with the sample price label.
+## Campaign data
 
-| Service | Range |
-|---|---|
-| Consultation | 300 to 500 |
-| Teeth cleaning | 1,000 to 2,000 |
-| Root canal treatment, per tooth | 4,000 to 8,000 |
-| Single-sitting root canal, per tooth | 5,000 to 9,000 |
-| Wisdom tooth removal, per tooth | 3,000 to 10,000 |
-| Bleeding gum treatment | 2,500 to 6,000 |
-| Teeth whitening, in-office | 8,000 to 15,000 |
-| Teeth whitening, take-home kit | 5,000 to 9,000 |
-| Braces, full course | 30,000 to 70,000 |
-| Invisalign / clear aligners | 90,000 to 250,000 |
-| Veneers, per tooth | 8,000 to 18,000 |
-| Dental implant with crown, per tooth | 25,000 to 50,000 |
-| Crown, per tooth | 5,000 to 15,000 |
-| Dentures | 15,000 to 40,000 |
-| Fluoride application | 1,000 to 2,000 |
-| Dental sealant, per tooth | 800 to 1,500 |
-
-TMJ treatment, digital smile designing, smile makeover, full mouth rehabilitation, bad breath
-treatment and emergency care have no stored price, so the assistant says it is not sure.
+The clinic does not publish campaigns; these details were written for this project. Amounts are
+in rupees. Each campaign also has a message text; a message that shows a price ends with the
+consultation note.
 
 ### Campaign `checkup-camp`: Free Dental Check-up Camp
 
@@ -97,7 +81,7 @@ treatment and emergency care have no stored price, so the assistant says it is n
 ### Campaign `whitening-offer`: Teeth Whitening Festive Offer
 
 - Discount: 25%
-- Options and prices: in-office 9,000 (regular 12,000); take-home kit 5,250 (regular 7,000)
+- Options and prices: in-office 9,000 (regular 12,000); take-home whitening kit 5,250 (regular 7,000)
 - Valid until 31 January 2027
 - Eligibility: patients found suitable at consultation
 - Terms: consultation required first; one offer per patient; cannot be combined with other offers

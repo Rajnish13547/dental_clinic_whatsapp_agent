@@ -6,6 +6,9 @@
 
 **Status**: Draft
 
+**Amended**: 2026-11-28 (constitution 2.0.0). Service prices and on-screen test notices were
+removed. This replaces the price wording in the original description below.
+
 **Input**: User description: "Build the Srishti Dental WhatsApp Agent described in the two PDFs
 in this repo (assignment and clinic knowledge base), following the ratified constitution: a mock
 clinic website with a floating WhatsApp icon, a WhatsApp look-alike chat for business Q&A, three
@@ -31,9 +34,9 @@ compare each answer with the clinic data.
    clinic chat opens and accepts a message.
 2. **Given** the chat is open, **When** the visitor asks "When are you open?", **Then** the reply
    says closed Monday, 9 AM to 8 PM Tuesday to Saturday, and 11 AM to 5 PM Sunday.
-3. **Given** the chat is open, **When** the visitor asks the price of a service with a stored
-   sample price range, **Then** the reply gives that range, calls it an indicative sample and says
-   the final cost is confirmed after consultation.
+3. **Given** the chat is open, **When** the visitor asks the price of a service, **Then** the
+   reply gives no figure, says costs are explained after a consultation and gives the clinic
+   number.
 4. **Given** the chat is open, **When** the visitor asks about insurance, parking or an email
    address, **Then** the reply says it is not sure and gives the clinic number +91 73861 02171.
 5. **Given** an earlier question about root canals, **When** the visitor asks "How long does it
@@ -99,7 +102,7 @@ A patient taps "Not Interested" and gets a short, polite reply with no further s
 A tester uses a panel beside the phone to send a chosen campaign, or a random one, into the chat
 as if the clinic had sent it.
 
-**Why this priority**: Campaigns cannot be demonstrated or graded without a way to send them.
+**Why this priority**: Campaigns cannot be tried or graded without a way to send them.
 
 **Independent Test**: Use each of the three buttons and the random button, then try both replies.
 
@@ -142,7 +145,7 @@ The assistant remembers the conversation while the session lasts, then forgets i
 - A dental emergency message gets the advice to stay calm and call the clinic now; for Monday or
   after hours the assistant says it is not sure what applies.
 - A question about years of experience gets "not sure", because the sources disagree.
-- A price question for a service with no stored price gets "not sure" and the clinic contact.
+- A price question about any service gets no figure, only the consultation route and contact.
 - A question about offers before any campaign is sent names the current campaigns.
 - A typed "I'm interested" or "not interested" is treated like the matching button.
 - Buttons on older campaign messages cannot be tapped.
@@ -178,11 +181,12 @@ The assistant remembers the conversation while the session lasts, then forgets i
 - **FR-009**: The assistant MUST decline off-topic requests politely.
 - **FR-010**: Replies MUST be polite, warm and brief.
 
-**Sample prices**
+**Prices**
 
-- **FR-011**: The assistant MUST quote only stored sample prices, each labelled as an indicative
-  sample with the final cost confirmed after consultation.
-- **FR-012**: A "demo, sample data" notice MUST be visible outside the phone frame.
+- **FR-011**: The assistant MUST NOT quote a price for any service. It MUST say costs are
+  explained after a consultation and give the clinic contact.
+- **FR-012**: Only stored campaign figures MAY be stated, in that campaign's context, and a
+  message stating a campaign price MUST say the final cost is confirmed after consultation.
 
 **Campaigns**
 
@@ -242,14 +246,14 @@ The assistant remembers the conversation while the session lasts, then forgets i
 - **Booking request**: chosen service, name, phone number and preferred day and time; exists only
   within the session.
 - **Clinic fact**: information taken from the clinic knowledge base.
-- **Sample price**: an invented price range or offer price, marked as sample data.
+- **Campaign offer figure**: a price, discount or plan amount stored with a campaign.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: A visitor reaches a chat ready for typing with one tap from the website.
-- **SC-002**: All test questions on services, doctor, timings, location, booking and sample prices
+- **SC-002**: All test questions on services, doctor, timings, location, booking and price enquiries
   (at least 15) are answered in agreement with the stored data.
 - **SC-003**: At least 10 off-topic or unanswerable questions produce zero invented facts.
 - **SC-004**: Every send of all three campaigns, including random sends, shows exactly two buttons.
@@ -270,7 +274,7 @@ The assistant remembers the conversation while the session lasts, then forgets i
 - The newest campaign's buttons stay tappable, and the latest tap counts as the answer.
 - Booking details are processed by the external AI model service to write replies, although the
   product itself does not keep them.
-- The product serves demonstration and grading traffic, not high volume.
+- The product serves grading and trial traffic, not high volume.
 - Clinic facts come from the knowledge base dated November 2026.
 - An external AI model service is available to produce replies.
 
@@ -279,8 +283,7 @@ The assistant remembers the conversation while the session lasts, then forgets i
 - The three campaign buttons the assignment requires are kept, and the "Random campaign" button
   the owner asked for is added beside them.
 - A session is one browser tab, as described in FR-027 and FR-028.
-- Sample price ranges and campaign values are drafted into data files and reviewed by the
-  project owner. The camp is on Sunday, 17 January 2027, and offers are valid until
+- Campaign values are written for this project and reviewed by the project owner. The camp is on Sunday, 17 January 2027, and offers are valid until
   31 January 2027.
 - Messages are text and reply buttons only, with no images, voice notes or attachments, and a
   1,000 character limit.

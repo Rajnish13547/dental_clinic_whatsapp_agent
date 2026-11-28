@@ -1,6 +1,6 @@
 # Quickstart and Validation: Srishti Dental WhatsApp Agent
 
-Commands apply once the tasks in [tasks.md](../tasks.md) are built.
+Setup and deployment steps are also in the [README](../../README.md).
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ cd backend
 uv venv --python 3.12
 uv pip install -r requirements.txt
 cp .env.example .env        # then add the API key
-uv run uvicorn app.main:app --reload --env-file .env
+uv run uvicorn app.main:app --reload --no-access-log --env-file .env
 ```
 
 ```bash
@@ -57,7 +57,7 @@ Run locally, then again on the live URLs.
 | # | Do this | Expect |
 |---|---|---|
 | 1 | Open the website, tap the WhatsApp icon | Chat opens |
-| 2 | Ask about services, timings and root canal price | Correct facts; sample label on price |
+| 2 | Ask about services, timings and root canal price | Correct facts; no price figure, consultation offered |
 | 3 | Send each of the three campaigns, then Random | Two buttons every time; older ones disabled |
 | 4 | Tap "I'm Interested" | Campaign named, options listed, no personal details asked |
 | 5 | Ask "Until when is it valid?" | That campaign's date |
@@ -72,8 +72,14 @@ Run locally, then again on the live URLs.
 
 ## Accuracy check before submission
 
-With a real API key, run at least 15 business questions and 10 off-topic or unanswerable ones
-(SC-002, SC-003) and compare each reply with the data files.
+With a real API key, this asks at least 15 business and 10 off-topic or unanswerable questions
+(SC-002, SC-003) plus the campaign journeys:
+
+```bash
+cd backend && uv run --env-file .env python -m scripts.accuracy_check
+```
+
+Expected: every check passes. Also compare the printed replies with the data files.
 
 ## Deployed checks
 

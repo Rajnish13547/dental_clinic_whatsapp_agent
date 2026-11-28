@@ -21,13 +21,13 @@
 ### II. Grounded Answers (NON-NEGOTIABLE)
 
 - The agent MUST answer only from version-controlled data files that it reads.
-- The data files MUST cover services and price ranges, doctors, clinic address and hours, the
-  appointment process, payment and insurance, FAQs and the campaigns.
-- Business facts MUST come from the clinic knowledge base. Only sample price ranges and
-  campaign details may be invented.
+- The data files MUST cover services, doctors, clinic address and hours, the appointment
+  process, payment and insurance, FAQs and the campaigns.
+- Business facts MUST come from the clinic knowledge base. Only campaign details are written
+  for this project.
 - When the data has no answer, the agent MUST say it is not sure and share the clinic
-  contact, +91 73861 02171. This includes insurance, email, parking, unlisted treatment
-  durations, Monday or after-hours emergencies, and years of experience (sources conflict).
+  contact, +91 73861 02171. This includes treatment prices, insurance, email, parking, unlisted
+  treatment durations, Monday or after-hours emergencies, and years of experience (sources conflict).
 - The clinic is in Madhapur, Hyderabad. It is closed Monday, open Tuesday to Saturday
   9 AM to 8 PM, and Sunday 11 AM to 5 PM. Other clinic locations or timings MUST NOT be used.
 - Dr. A. Manasa is the only doctor named. Others MUST NOT be invented.
@@ -39,20 +39,20 @@
 
 *Rationale: a wrong clinic fact can mislead a patient, and invented facts fail evaluation.*
 
-### III. Sample Data Is for Testing Only
+### III. Prices and Offers
 
-- Sample data (price ranges and campaign details) exists only to test and verify this demo. It
-  MUST NOT be presented as real clinic information or carried into real-world use.
-- Sample data MUST be marked as such and stored separately from knowledge base facts.
-- The agent MUST quote only stored prices. It MUST NOT estimate, calculate or negotiate one.
-- Every price reply MUST say the figure is an indicative sample and that the final cost is
-  confirmed after consultation. With no stored price, Principle II applies.
-- The app MUST show a visible "demo, sample data" notice outside the phone frame.
+- The agent MUST NOT quote, estimate, calculate or negotiate a price for any treatment or
+  service. It MUST say costs are explained after a consultation and share the clinic contact.
+- The only prices and discounts it may state are those stored for a campaign offer, and only
+  when answering about that campaign.
+- A message that states a campaign price MUST say the final cost is confirmed after
+  consultation.
 
-*Recorded override (2026-11-28): the knowledge base says no prices are published and the agent
-must never quote one. The project owner chose sample ranges so the assignment's price
-behaviour can be tested. The clinic is real, so all sample data MUST be removed or replaced
-with verified data before any real-world use.*
+*Recorded differences (amended 2026-11-28 at the owner's request): the assignment asks for
+service price ranges, but the knowledge base says none are published and the agent must never
+quote one; the project follows the knowledge base. The clinic does not publish the campaigns:
+their details were written for this assignment, which requires three. The clinic is real, so
+they MUST be confirmed with the clinic before any real-world use.*
 
 ### IV. Campaign Context and Consent
 
@@ -149,7 +149,8 @@ with verified data before any real-world use.*
 - Automated tests MUST cover API behaviour, routing, campaign state, memory retention within
   a session and isolation between sessions, and run without a live API key.
 - Before submission, all of these MUST pass on the live URLs:
-  - The website icon opens chat; services, timings and prices are answered correctly.
+  - The website icon opens chat; services and timings are answered correctly, and price
+    questions lead to a consultation.
   - All three campaigns show both buttons, and the random trigger works.
   - After "I'm Interested", a follow-up answer reflects that campaign.
   - "Not Interested" gets a polite, brief reply.
@@ -165,4 +166,4 @@ with verified data before any real-world use.*
   removed or redefined principles, MINOR for new or expanded rules, PATCH for wording.
 - Each implementation plan and the pre-submission review MUST check compliance.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
