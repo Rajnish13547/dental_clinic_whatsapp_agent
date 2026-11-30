@@ -1,36 +1,100 @@
-# Srishti Dental Clinic WhatsApp Agent
+# Dental Clinic WhatsApp Agent
 
-A simulated WhatsApp Business assistant for Srishti Dental Clinic, Madhapur, Hyderabad. It answers
-patient questions from the clinic website and follows up on marketing campaigns. The real
-WhatsApp Business API is not used.
+An AI assistant that answers patient enquiries and follows up on marketing campaigns in a
+WhatsApp-style chat, built for Srishti Dental Clinic, Hyderabad, with **LangGraph, Claude,
+FastAPI and React**.
 
-- **Frontend:** React, TypeScript, Vite
-- **Backend:** Python, FastAPI
-- **Agent:** LangGraph with `langchain-anthropic`, Claude Haiku 5.5
+**[Try the live demo](https://dental-clinic-wa-agent-fe.onrender.com)** · [Specifications](specs/) ·
+[API health check](https://dental-clinic-whatsapp-agent.onrender.com/health)
 
-Built with spec-driven development: start with [specs/](specs/) and the
-[constitution](.specify/memory/constitution.md). The website's look is described in
-[DESIGN.md](DESIGN.md).
+> The demo runs on free hosting, so the first reply can take about a minute while the backend wakes.
+
+> This is a course assignment, not an official product of the clinic. WhatsApp is simulated (the
+> WhatsApp Business API is not used), and the campaign offers, prices and dates are fictional.
+
+![Clinic website with the floating WhatsApp button](docs/screenshots/website.png)
+
+| Patient enquiry | Campaign message | Follow-up question |
+|---|---|---|
+| ![The assistant answering a question about Sunday timings](docs/screenshots/chat-enquiry.png) | ![A teeth whitening offer with two reply buttons](docs/screenshots/campaign-offer.png) | ![The assistant listing options and answering how long the offer is valid](docs/screenshots/campaign-followup.png) |
+
+## The problem
+
+A clinic gets the same questions repeatedly and sends promotions that need follow-up. An assistant
+can handle both, but only if it does not invent prices, give medical advice or pretend that an
+appointment is booked. Those limits shape the design.
 
 ## What it does
 
-| Feature | Behaviour |
+- **Answers enquiries** about services, timings and location from the clinic's data. When the data
+  has no answer, it says it is not sure and gives the clinic's number.
+- **Follows up campaigns.** Three sample campaigns can be sent into the chat, each with "I'm
+  Interested" and "Not Interested" buttons. Later answers refer to the newest campaign.
+- **Takes booking requests** by collecting a service, name, phone number, day and time, and checking
+  them against clinic hours. A request is never described as confirmed.
+- **Respects a refusal** with a short, polite reply and no further promotion unless asked.
+- **Stays in scope.** Emergencies, medical advice, off-topic and non-English messages get fixed,
+  pre-written replies.
+
+## How it works
+
+```mermaid
+flowchart LR
+    UI["React chat UI"] -->|HTTPS| API["FastAPI"]
+    API --> E{"Event type"}
+    E -->|campaign sent| S["Send campaign<br/>(no model)"]
+    E -->|button tap| R["Campaign response<br/>(no model)"]
+    E -->|typed message| U["Understand<br/>(Claude, structured output)"]
+    U -->|interest| R
+    U -->|urgent or off topic| T["Fixed reply"]
+    U -->|booking| B["Booking checks"]
+    U -->|question| A["Answer<br/>(Claude)"]
+    B -->|also asked a question| A
+    A --> G["Guard"]
+```
+
+The diagram shows the main routes through the [agent graph](backend/app/agent/graph.py).
+
+| Design decision | Why |
 |---|---|
-| Website to chat | The floating WhatsApp icon, or "Book an appointment", opens a WhatsApp-style chat over the website |
-| First message | "Hello, I would like to make an appointment." waits unsent; one tap sends it |
-| Business questions | Answered only from the clinic data; "not sure" with the clinic number otherwise |
-| Treatment prices | Never quoted, because the clinic publishes none; a consultation is offered |
-| Campaigns | Three campaigns plus "Random campaign", each with "I'm Interested" and "Not Interested" |
-| Interest | Lists the options, answers questions and notes a booking request, never confirmed |
-| Refusal | Short and polite; no further promotion unless the patient asks |
-| Memory | One browser tab is one session; a refresh keeps it; nothing is stored long term |
+| The model classifies, then code routes | Routing and booking rules are predictable and testable |
+| Campaign sends and button taps skip the model | Fixed actions are instant, free and consistent |
+| A [guard](backend/app/agent/guard.py) checks model answers | A reply quoting a figure that is not allowed is replaced with "not sure" |
+| Clinic facts live in [versioned data files](backend/data/) | Answers are grounded in data that can be reviewed |
+| Treatment prices are never quoted | The clinic publishes none, so a consultation is offered |
+| Memory lasts one browser tab and is held in process | Conversations are not written to disk, and hosted tracing is switched off |
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Agent | LangGraph, `langchain-anthropic`, Claude Haiku 5.5 |
+| Backend | Python 3.12, FastAPI, Pydantic |
+| Frontend | React 19, TypeScript, Vite |
+| Tests | pytest, Vitest, Testing Library |
+| Hosting | Render (web service and static site) |
+
+## Spec-driven development
+
+The specifications were written and committed before the code, using the
+[Spec Kit](https://github.com/github/spec-kit) workflow and a project
+[constitution](.specify/memory/constitution.md).
+
+| Document | Covers |
+|---|---|
+| [Product spec](specs/product-spec.md) | Requirements and scope |
+| [Agent spec](specs/agent-spec.md) | Agent behaviour, prompts and replies |
+| [API spec](specs/api-spec.md) | Contract between frontend and backend |
+| [UI spec](specs/ui-spec.md) and [design notes](DESIGN.md) | Screens, components and styling |
+| [Tasks](specs/tasks.md) | Build plan and progress |
 
 ## Project layout
 
 ```text
 backend/     FastAPI app, agent graph, data files, tests, scripts
-frontend/    website, chat, campaign panel, tests
-specs/       product, agent, API and UI specifications, tasks and design notes
+frontend/    clinic website, chat, campaign panel, tests
+specs/       specifications, tasks and design notes
+docs/        screenshots
 ```
 
 ## Run locally
@@ -58,8 +122,6 @@ npm run dev
 
 Open <http://localhost:5173>.
 
-### Environment variables
-
 | Variable | Where | Default |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | backend | none; keep it secret |
@@ -70,14 +132,14 @@ Open <http://localhost:5173>.
 
 ## Test
 
-No API key or network is needed:
+The test suites need no API key or network:
 
 ```bash
 cd backend && uv run pytest
 cd frontend && npm test && npm run build
 ```
 
-Two scripts call the live model and cost money:
+Two optional scripts call the live model and cost money:
 
 ```bash
 cd backend
@@ -85,80 +147,30 @@ uv run --env-file .env python -m scripts.smoke_model       # 2 requests
 uv run --env-file .env python -m scripts.accuracy_check    # about 100 requests, a few US cents
 ```
 
-The accuracy check asks business, unanswerable and campaign questions and prints every reply.
-Its checks are text patterns, so read the replies as well.
+The accuracy check asks business, unanswerable and campaign questions and prints every reply. Its
+checks are text patterns, so read the replies as well.
 
-## Deploy
+## Deploy on Render
 
-Push the repository to a public GitHub repository first. Never commit `.env`.
+| Setting | Backend (Web Service) | Frontend (Static Site) |
+|---|---|---|
+| Root Directory | `backend` | `frontend` |
+| Build Command | `pip install -r requirements.txt` | `npm install && npm run build` |
+| Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log` | not needed |
+| Publish Directory | not needed | `dist` |
+| Environment | `ANTHROPIC_API_KEY`, `PYTHON_VERSION` (a full 3.12 release), `FRONTEND_ORIGINS` (the frontend address, no trailing slash) | `VITE_API_BASE_URL` (the backend address) |
+| Other | Health check path `/health`; one instance | Rewrite `/*` to `/index.html` |
 
-### 1. Backend on Render
+Keep one worker and one instance, because session memory lives inside the process. The API address
+is built into the frontend, so redeploy it after changing the address.
 
-Create a **Web Service** from the repository:
+## Limitations
 
-| Setting | Value |
-|---|---|
-| Root Directory | `backend` |
-| Runtime | Python |
-| Build Command | `pip install -r requirements.txt` |
-| Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log` |
-| Health Check Path | `/health` |
-| Instances | 1 |
-
-Environment variables: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL=claude-haiku-5-5`,
-`ANTHROPIC_EFFORT=low`, and `PYTHON_VERSION` set to a full 3.12 release such as `3.12.11`.
-
-Keep one worker and one instance: session memory lives inside the process.
-
-Check that `https://<your-service>.onrender.com/health` returns
-`{"status":"ok","model_configured":true}`.
-
-### 2. Frontend on Vercel
-
-Import the same repository:
-
-| Setting | Value |
-|---|---|
-| Root Directory | `frontend` |
-| Framework Preset | Vite |
-| Environment variable | `VITE_API_BASE_URL=https://<your-service>.onrender.com` |
-
-`frontend/vercel.json` makes `/chat` work after a refresh. The API address is built into the
-site, so redeploy after changing it.
-
-### 3. Connect them
-
-On Render, set `FRONTEND_ORIGINS` to the Vercel production address, exactly, without a trailing
-slash, and redeploy. Preview deployments have other addresses and are refused unless listed.
-
-## Check before submitting
-
-On the live addresses:
-
-- [ ] The website icon opens the chat; services and timings are right; price questions lead to a
-      consultation.
-- [ ] All three campaigns show both buttons, and "Random campaign" works.
-- [ ] After "I'm Interested", a follow-up answer reflects that campaign.
-- [ ] "Not Interested" gets a polite, brief reply.
-- [ ] Off-topic and unknown questions produce no invented facts.
-- [ ] The app works after a refresh, and a new tab starts empty.
-- [ ] Campaign dates in `backend/data/campaigns.json` are still in the future. The camp is on
-      17 January 2027 and the offers end on 31 January 2027.
-
-Submit the frontend address.
-
-## Good to know
-
-- **Campaigns:** the clinic does not publish them. Their dates, prices and terms were written for
-  this assignment. The app shows no notice saying so and uses the clinic's real name and phone
-  number, so confirm them with the clinic before sharing the link widely.
-- **Pictures:** the logo and the photographs of the doctor and reception come from the clinic's
-  own website. Ask the clinic's permission before real-world use.
-- **Privacy:** conversations and booking details are held in memory only, but they are sent to
-  Anthropic to produce replies. The app does not warn visitors about this.
-- **Cost:** the backend is public and uses your API key. Set a spend limit in the Anthropic
-  Console.
-- **Free hosting:** a free Render service sleeps after 15 idle minutes and takes about a minute
-  to wake. Memory is lost then, and the chat says a new one has started.
-- **Price check:** replies are blocked if they state a figure that does not belong to the newest
-  campaign. It cannot tell which option of that campaign a figure belongs to.
+- Booking requests are not sent to the clinic or saved; the patient is asked to call.
+- A restart or an idle sleep of the free backend clears all conversations.
+- Messages are sent to Anthropic to produce replies, and the app does not tell visitors this.
+- The guard cannot tell which option within a campaign a price belongs to.
+- Campaign dates are fixed in [campaigns.json](backend/data/campaigns.json) and end in January 2027.
+- The logo and photographs come from the clinic's own website and need its permission before any
+  real-world use.
+- The backend is public and uses the owner's API key, so set a spend limit.
